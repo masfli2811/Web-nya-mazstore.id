@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MazStore.ID — Premium Apps Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1a1a26;
+    --border: rgba(255,255,255,0.07);
+    --text: #f0f0ff;
+    --muted: #8888aa;
+    --netflix: #e50914;
+    --spotify: #1db954;
+    --youtube: #ff0000;
+    --capcut: #00c2ff;
+    --canva: #7c3aed;
+    --accent: #00c2ff;
+    --gold: #1db954;
+    --wa: #25d366;
+    --glow-netflix: 0 0 40px rgba(229,9,20,0.3);
+    --glow-spotify: 0 0 40px rgba(29,185,84,0.3);
+    --glow-youtube: 0 0 40px rgba(255,0,0,0.3);
+    --glow-capcut: 0 0 40px rgba(0,194,255,0.3);
+    --glow-canva: 0 0 40px rgba(124,58,237,0.3);
+    --glow-remini: 0 0 40px rgba(168,85,247,0.3);
+    --glow-bstation: 0 0 40px rgba(255,107,53,0.3);
+    --glow-disney: 0 0 40px rgba(17,108,230,0.3);
+    --glow-viu: 0 0 40px rgba(255,198,0,0.3);
+    --glow-picsart: 0 0 40px rgba(255,59,130,0.3);
+    --glow-getcontact: 0 0 40px rgba(0,200,140,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 10px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    min-height: 64px;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #00c2ff, #1db954, #00c2ff);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+    flex-shrink: 0;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 500;
+    transition: color 0.2s;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-wa {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--wa);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .nav-wa:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 20px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-orbs {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .orb-1 { width: 400px; height: 400px; background: rgba(0,194,255,0.18); top: 10%; left: -10%; animation-delay: 0s; }
+  .orb-2 { width: 350px; height: 350px; background: rgba(29,185,84,0.15); top: 20%; right: -5%; animation-delay: -2s; }
+  .orb-3 { width: 300px; height: 300px; background: rgba(0,180,216,0.12); bottom: 10%; left: 30%; animation-delay: -4s; }
+  .orb-4 { width: 250px; height: 250px; background: rgba(0,150,100,0.12); top: 60%; right: 10%; animation-delay: -6s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,194,255,0.12);
+    border: 1px solid rgba(255,107,53,0.3);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 28px;
+    letter-spacing: 0.5px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+
+  .hero h1 .line-2 {
+    background: linear-gradient(90deg, #00c2ff, #1db954, #00b4d8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero p {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 500px;
+    line-height: 1.7;
+    margin-bottom: 36px;
+    animation: fadeUp 0.6s ease 0.2s both;
+    font-weight: 400;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+
+  .btn-primary {
+    padding: 14px 32px;
+    background: linear-gradient(135deg, #00c2ff, #1db954);
+    border: none;
+    border-radius: 100px;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,194,255,0.5);
+  }
+
+  .btn-outline {
+    padding: 14px 32px;
+    background: transparent;
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-outline:hover {
+    border-color: rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.05);
+  }
+
+  .app-logos {
+    margin-top: 60px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s ease 0.4s both;
+  }
+
+  .app-logo-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .app-logo-pill:hover {
+    transform: translateY(-3px);
+    cursor: pointer;
+  }
+
+  .app-logo-pill svg { width: 18px; height: 18px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── STATS BAR ─── */
+  .stats-bar {
+    padding: 28px 40px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 1.8rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #00c2ff, #1db954);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  /* ─── SECTION ─── */
+  .section {
+    padding: 80px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .section-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.15;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 12px;
+    font-weight: 400;
+  }
+
+  /* ─── APP SECTIONS ─── */
+  .app-section {
+    margin-bottom: 80px;
+    scroll-margin-top: 80px;
+  }
+
+  .app-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .app-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .app-icon svg { width: 28px; height: 28px; }
+
+  .app-title-group h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .app-title-group span {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  /* ─── PRICE GRID ─── */
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .price-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .price-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .price-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,255,255,0.15);
+  }
+
+  .price-card:hover::before { opacity: 1; }
+
+  /* Netflix theme */
+  .netflix-card::before { background: linear-gradient(90deg, var(--netflix), #ff6b6b); }
+  .netflix-card:hover { box-shadow: var(--glow-netflix); }
+
+  /* Spotify theme */
+  .spotify-card::before { background: linear-gradient(90deg, var(--spotify), #4ade80); }
+  .spotify-card:hover { box-shadow: var(--glow-spotify); }
+
+  /* Youtube theme */
+  .youtube-card::before { background: linear-gradient(90deg, var(--youtube), #ff6b6b); }
+  .youtube-card:hover { box-shadow: var(--glow-youtube); }
+
+  /* Capcut theme */
+  .capcut-card::before { background: linear-gradient(90deg, var(--capcut), #818cf8); }
+  .capcut-card:hover { box-shadow: var(--glow-capcut); }
+
+  /* Canva theme */
+  .canva-card::before { background: linear-gradient(90deg, var(--canva), #c084fc); }
+  .canva-card:hover { box-shadow: var(--glow-canva); }
+
+  .card-plan {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .card-name {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+
+  .card-price {
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+  }
+
+  .card-price sup {
+    font-size: 0.7rem;
+    font-weight: 600;
+    vertical-align: top;
+    margin-top: 5px;
+    display: inline-block;
+    color: var(--muted);
+  }
+
+  .card-add-btn {
+    margin-top: 16px;
+    width: 100%;
+    padding: 10px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .card-add-btn:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(255,255,255,0.2);
+  }
+
+  .badge-popular {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: linear-gradient(135deg, #00c2ff, #1db954);
+    color: var(--bg);
+    font-size: 0.6rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 100px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* ─── CART ─── */
+  .cart-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 900;
+  }
+
+  .cart-btn {
+    width: 58px;
+    height: 58px;
+    background: linear-gradient(135deg, var(--accent), #1db954);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(255,107,53,0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+
+  .cart-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 32px rgba(0,194,255,0.6);
+  }
+
+  .cart-btn svg { width: 24px; height: 24px; color: white; }
+
+  .cart-count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: var(--gold);
+    color: var(--bg);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    display: none;
+  }
+
+  /* ─── CART PANEL ─── */
+  .cart-panel {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 400px;
+    max-width: 95vw;
+    height: 100vh;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    z-index: 1001;
+    transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .cart-panel.open { right: 0; }
+
+  .cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .cart-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .cart-header {
+    padding: 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cart-header h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+  }
+
+  .cart-close {
+    width: 36px;
+    height: 36px;
+    background: var(--surface2);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  .cart-close:hover { color: var(--text); }
+
+  .cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+  }
+
+  .cart-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--muted);
+    gap: 12px;
+  }
+
+  .cart-empty svg { width: 48px; height: 48px; opacity: 0.4; }
+  .cart-empty p { font-size: 0.9rem; }
+
+  .cart-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    animation: fadeUp 0.2s ease;
+  }
+
+  .cart-item-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .cart-item-info { flex: 1; min-width: 0; }
+  .cart-item-name { font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cart-item-plan { font-size: 0.73rem; color: var(--muted); }
+  .cart-item-price { font-size: 0.9rem; font-weight: 800; white-space: nowrap; }
+
+  .cart-item-remove {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--muted);
+    padding: 4px;
+    transition: color 0.2s;
+    flex-shrink: 0;
+  }
+
+  .cart-item-remove:hover { color: #ff4444; }
+
+  .cart-footer {
+    padding: 20px 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .cart-total-label { font-size: 0.85rem; color: var(--muted); }
+  .cart-total-value { font-size: 1.3rem; font-weight: 900; }
+
+  .cart-order-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #25d366, #1aad4e);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .cart-order-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+  }
+
+  .cart-clear-btn {
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--muted);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .cart-clear-btn:hover { border-color: #ff4444; color: #ff4444; }
+
+  /* ─── ORDER FORM ─── */
+  .order-form-section {
+    padding: 80px 40px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .order-form-inner {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .form-group { margin-bottom: 18px; }
+
+  .form-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--muted);
+  }
+
+  .form-input, .form-textarea, .form-select {
+    width: 100%;
+    padding: 13px 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.88rem;
+    transition: border-color 0.2s;
+    outline: none;
+    appearance: none;
+  }
+
+  .form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: var(--accent);
+  }
+
+  .form-textarea { resize: vertical; min-height: 100px; }
+
+  .form-select option { background: #1a1a26; }
+
+  /* ─── HOW IT WORKS ─── */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  .step-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px;
+    position: relative;
+  }
+
+  .step-num {
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, rgba(255,107,53,0.2), rgba(255,215,0,0.2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+    line-height: 1;
+  }
+
+  .step-title { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+  .step-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+  /* ─── WHY US ─── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .feature-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px;
+    transition: transform 0.2s;
+  }
+
+  .feature-card:hover { transform: translateY(-3px); }
+
+  .feature-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(0,194,255,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+
+  .feature-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; }
+  .feature-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 48px 40px 28px;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 40px;
+  }
+
+  .footer-brand p {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 12px;
+    max-width: 280px;
+  }
+
+  .footer-col h4 {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    color: var(--muted);
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+
+  .footer-col a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--text); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--muted);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-ig {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-ig:hover { color: var(--text); }
+
+  /* ─── WA FLOAT ─── */
+  .wa-float {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--wa);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: pulse-wa 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-wa {
+    0%, 100% { box-shadow: 0 8px 24px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 8px 32px rgba(37,211,102,0.65); }
+  }
+
+  .wa-float:hover {
+    transform: translateY(-3px) scale(1.02);
+  }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed;
+    top: 80px;
+    right: 24px;
+    z-index: 9000;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transform: translateX(120%);
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+    max-width: 300px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+
+  .toast.show { transform: translateX(0); }
+  .toast-icon { font-size: 1.1rem; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .nav-links { gap: 14px; }
+    .nav-links a { font-size: 0.72rem; }
+  }
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 10px 20px; }
+    .nav-links { display: none; }
+    .section { padding: 60px 20px; }
+    .stats-bar { gap: 30px; padding: 20px; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .order-form-section { padding: 60px 20px; }
+  }
+
+  /* Remini theme */
+  .remini-card::before { background: linear-gradient(90deg, #a855f7, #ec4899); }
+  .remini-card:hover { box-shadow: var(--glow-remini); }
+
+  /* ─── FAQ ─── */
+  .faq-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .faq-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .faq-item:hover { border-color: rgba(0,194,255,0.3); }
+  .faq-item.open { border-color: rgba(0,194,255,0.4); }
+
+  .faq-q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    user-select: none;
+  }
+
+  .faq-icon {
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: transform 0.3s;
+    line-height: 1;
+  }
+
+  .faq-item.open .faq-icon { transform: rotate(45deg); color: #00c2ff; }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 20px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.75;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+  }
+
+  .faq-item.open .faq-a {
+    max-height: 200px;
+    padding: 0 20px 18px;
+  }
+
+  @media (max-width: 768px) {
+    .testi-grid { grid-template-columns: 1fr; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo-wrap" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+    <img src="data:image/jpeg;base64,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ICgAAAAAgKACAAAAAAAAoAAAAAAAIAAACgAAAAAAAAAAgKAAACAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIACgAAAAAAAAAgAAAAAAKAAAACAAAAAAAoAAAAAIAAAAACgAAgAAAAAAAAAAAAKAAAAAAAACAAAAoAAAAAIAAAACgAAAAAAAgAAAAAAKAAACAAABBKBMABKJAAAAoAAIAAAAACgAgAAAAAAAAAAAAAKAAAACAoAIAAAACgAAgKACAAAAoAAAAAICgAgAAAAAAKACAACBKABIIAAJITBIAAoAAIAAAACgAAAAgAAAAAAAAAAAAKAAACAAAAAAAAoAAAICgAgAAKAAAAACAoAAIAAAAAACgAAhEwAAATACQAiRAJAAKAACAAAAoAAAAAIAAAAAAAAAAAAAACggAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAACAAAoAAAIRMCYEkBMAkEEwCYkgEgCgAAAgAAAKAAAAAAAAAACETAmBKAAmBKBIAAAAAAAAAAAAoAAAAAICgAAAAAgAAKAAAAAACAAAAAAAAAIBMAASIAAJIBIAoAAAIAAAACgAAAAAAAAAhEiAASgTAASAAAAAAAAAAAAKAAAAACAAoAAAAIAAAACgAAAgAAAAAAAAABEiJgSgSiQgSAgEgAKAAACAAAAAAAoAAAAAAIAAhIAhIhIhIAAAAAAAAAAACgAAAAAgAAKAAAACAAAAAAoAAIAAAAAACgAhEwAACSEgQACQAAKAAAACAAAAAAoAAAAAIAAAhIIEokhIhIAAAAAAAAAACgAAAAAgAAAKAAAAACAAAAAAoIAAAAAAACgAAgAAAAAAAAAAAKACAAAAAAoAAAAAAIAAAAAAAACgAgAAAAAAAKAAAAAAACAAoAAAAAAAIAACgAAAgAAAAAKAAAACAoAAIAAAAACgAAAAAAAAAAAAAAgAKACAAAoAAAAAAAAAAAAAAAAAAAAICgAAAAAAAAAAAAAgKAAAAAAAAAAAAAAAAACAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAICgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/8QAAv/aAAwDAQACAAMAAAAh888888888888888888888884w8888884w8888888888888888888888888888888888888888888888888Oe++8888+++88+++yiyyCCCCyy6yyCCCy++y88888+y66++++++886yCCCCCCCCS288++yy28+++8888qCS28888Yww0+CCCCCCCCCCCCCCCCCCCCGKC+8884wCCCSO++8888KCCCCCCCCCCW88+OCCGc+8w888kAEU8888888s88se8888MOCCCCG88+uOe+8888888888OO88888888sOOc+OCCGc88888u+O88888888888888888++888888888888884888888888888888888888888888888888888888888888888888888888888888+++8888888888884ww8888888888888884gU8888888888888888888888888888888888888888888++uu++8s88888888gAc8AAA08+2+888884ACC2+8888gA48888+8888w4ww0888888888888888886y++6yyy+o08888++88sM88MAMQ+++qW8888CCCCy++888oAA8888888888sAAU8888888888888888+KCyiCCiSmIU888+O+884884888uuCGCww88+KCGO+++888gAA8888++++y0wA408888888888888++88sOKCCCCC+s888+6iCG4AAQw888+KCGAAA08++OKW+888888A88888+++yCe88sA0888888888888q+888+qCCCCCgA08ASiCCysIAQsc4iCCAQEM8888+um++888888Iww8sc++++a+88oAU88888888+888+++84SiCCGCCAAUqCCCOCCyyAEs84CCCCCM888888+++++84088sAAAU+8++iC+88oA++++8888w+888+8888OOCCGeWkMciGG++uCCCCWoAACe+KC+888888++++88oAQgAAAEc+KCyCC288se+C2+8888I+88888888+qKG+6CU8+KC+++++yCCSscAKW+6CCU88888+6++88sIAUUIAQ06COKCCCA888+iW8888s8888888888+++88gAw86CC2++6iCCCe88ICCyCc88888888CW88888IEEIMM8OCSCCKCCc88sM+88888s8888+804888888AA88uWKCCCCCCe888sMKCCc888888848c888888884oEc8cOKCCCCW88sAw++88888888888c8888888IC++8++COKGKW88088888888888888sEc88888888s8888884ACCe+68++8888888888888888888888uuS4w++++88888888888888884wySCCA8884w088888888888oEKW++++888888+++88888888888888qCCc888888888wAE88888888888sOOM88888Mc88888888848AQ+++e+++88888++6+888888888888+CCC288888888sAE888888888888888888884w888888888888CCyCC+++iW8888++o0888888888+626iCCe888888888888/Ez09E9mFJCI/qIH9/57rMr9888888888CCCCC+++CW+888+KAc8888888888uCyCCCW88888888c884w05G+enp4L3QRbeHbF5yCZTy88888888+CSqCG++4AU8888+KC8888+888888+OOO6C+c8888888888OA/MMFB8sMB/8N8619c8F88HqW88888886CCCCCCCAC+8s88+CC+888+88888+++++GCO++888888888sRP8APFA/POiPfPP6l/PKXPPKjFfPPPPPPKhhvrjjnvvssstPPjnvPPPPPPPPPPvokgggvvPPPPPPPPPOk3PPOUBPPKD1vPLMl/PKaVvPCzF/PPPPPPPvvuvvvvogghvPPPPPPPPPPHANPPLghiggvvPPPPPPPPPPtlPPALfvPPbvfPP68fPPRePPK0rfPPPPPPPvvovvvIggggvPPPPPPPPPPPPPPPKAvvqgvPPPPPPPPPLN+PPPMHfPPG31PPPMkPPPDWl/PFcffPPPPPPPrgvvPAgjggtPPPPPPPPPPPPPPPLAvnqkvPPPPPPPPPNd4uNhwuPf+HRO/wDz6MPnPC4tD/2cw/zzzzzzzjz7zywoIIIJTzzzzzzzzzzzzzzyoIb4JLzzzzzzzzzzLsNR4t9eaFuPVXSVdsGWgP1dUEffRLzzzzz7zzz7zzz44oIzzzzzzzzzzzzzzzzyIL74ILTzzz7zzzzx3m8I6BPsVwdlbVi1EbulDwdy+x6CCbzzzz74JbzzzzzLb7zzzzzzzzzzzzzzzzzwJLb4IJbzzzzzzzzyw5aa362NGGiXxPB15z86EBxwhV1173zzzzz4JbjTzyoILLTzzzzzzzzzzzjDTzzy4IJIIL7zzzzzzzzzzw8X0jDg5pbTzz97zzLWgEv3P04zzzzzL74IIIDTzzoI4ILTzzzzzzzz74IADzzzzw4IILzzzzzzzzzzzxdIStbKrUcVDzzxzoKT+hoP7UnHzzz6LaIIIIbzzyoL74oDzzzzzzzz4I5wzzzzzzZ657zzzzzzyhDzzyA8M4/Zhj+g5rzz8qQGHgCM6ehLzzz4IIIIIJr7zywLb6oJLbzzzzzzz7zzzzzoqJYJapb7zzzzyhTzzwL4Lhnpp/2hSLzpxojx323ZM9GTzzzwIIoIIb77776oIIIIJbzzzzzzzzzzzzyIIIILIIbLKIIDShDzDwa20lLx0j2ZlbsJkK7Yv/xe001zzzzwC6oL777LaLKIIIIIILDzzzzzzzzzbzywJb64oIIIII4IABTwDwPR0oSjqnglzAfsX/sPzzwWACjLzzzwIIIJL4IIIIIZ57644IJDTzzzzz4oJDzypKgWpIJ7HDS4IBDwTzPWiqi/Nd7ONf8ArVhTX888EMocR8884W50uKCGwMMUtN8+x9wOCQ8888++iCCS0uC++qCCpVtF+qCA8c8nCprCvlV8Y8wAActu8888RR0pt888i++8++4N/wDPvvPPPPvvvqgvPPPLnvkvvvvjggggggrnusoglPPKMVmJ6KnFfPGSVPMDPPPPPD8SV1vPPAsonvoNAQUsssssvvusogjvPPPvvvvvvvvvvrvigggghCggglPPKCYP/ACDpDXzzz5x8fzzzzzx8Laurzz6oIL776gEH4IY4IIIIIIb77zzzzzz777777rb6oaYIIKoIYxzzygdQ8O/jD3zzlzv7zzzzzzxUSZ8bzzz44oLL6w034Jb6IIIJb7777zzzzzzzzzzzzr7yBQ4IIIIJzzzzyhVf8qmgJzzyq7fzzzzzzzwqSj1Tzzz44oIIIHEGoI544IIb7zzzzzzzzzzzzzzzz4ATzzzwwgQzzzzzyvME2OTeDzzz6dfDDDDDDxi1S/fLTTzzwgCwJY0yK77zzzwzzzzzzzzzzzzzzzzzzzzzywzzzzzzzzzzzylaMjRZXIJbzy64s0djFnaxhktUaUY/zzzzzygLLILbzzzzzzzzz7zzzzzzzzzzzzzzzzzzzzzzzzzzzyp8wx6lGNH7zy/JPMFPjLAANBNGNIEbzzzzzywIYxzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzywxzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzjTzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzDzzzzzzzzzzzzzzzzzzTzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzwxzzzzzzzzzzzzzzzzzzzzzzzzzzTzzzzARjzzwQhzzzzzzzzzzzzzAwQBjTzjzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzxzzzzzACzzyxRBDzzDTzzzzzzywzQxCAiAzTzzzzzzzzzzzzjTzzzzjzzzzwAwAAAADTzzzzzzzzzzzwwzzzzwAyrjABSiiAiiwAAAwgQwCgQzBzgGSADCi
+  " 
+      alt="MazStore.ID" 
+      style="height:38px;width:38px;object-fit:contain;border-radius:8px;flex-shrink:0;"/>
+    <span style="font-family:Poppins,sans-serif;font-size:1.1rem;font-weight:900;background:linear-gradient(135deg,#00c2ff,#1db954);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">MazStoree.ID</span>
+  </div>
+<ul class="nav-links">
+    <li><a href="#netflix">Netflix</a></li>
+    <li><a href="#spotify">Spotify</a></li>
+    <li><a href="#youtube">YouTube</a></li>
+    <li><a href="#capcut">CapCut</a></li>
+    <li><a href="#canva">Canva</a></li>
+    <li><a href="#remini">Remini</a></li>
+    <li><a href="#bstation">Bstation</a></li>
+          <li><a href="#disney">Disney+</a></li>
+          <li><a href="#viu">Viu</a></li>
+          <li><a href="#picsart">PicsArt</a></li>
+          <li><a href="#getcontact">GetContact</a></li>
+    <li><a href="#disney">Disney+</a></li>
+    <li><a href="#viu">Viu</a></li>
+    <li><a href="#picsart">PicsArt</a></li>
+    <li><a href="#getcontact">GetContact</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#order">Pesan</a></li>
+  </ul>
+  <a href="https://wa.me/6281574765283?text=Halo%20MazStore.ID!%20Saya%20ingin%20konsultasi%20mengenai%20pembelian%20aplikasi%20premium." target="_blank" class="nav-wa">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Konsultasi
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <div class="hero-badge">
+    <span>⚡</span> Harga Terjangkau, Kualitas Premium
+  </div>
+
+  <h1>
+    Nikmati Semua<br>
+    <span class="line-2">Aplikasi Premium</span><br>
+    Tanpa Ribet
+  </h1>
+
+  <p>Netflix, Spotify, YouTube, CapCut & Canva — semua tersedia di satu tempat dengan harga terbaik. Aktif dalam hitungan menit!</p>
+
+  <div class="hero-ctas">
+    <a href="#netflix" class="btn-primary">🛒 Lihat Harga</a>
+    <a href="https://wa.me/6281574765283?text=Halo%20MazStore.ID!%20Saya%20ingin%20konsultasi%20mengenai%20pembelian%20aplikasi%20premium." target="_blank" class="btn-outline">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat WA
+    </a>
+  </div>
+
+  <div class="app-logos">
+    <div class="app-logo-pill" onclick="document.getElementById('netflix').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 111 30" fill="#e50914"><path d="M105.06 0l-8.97 25.17L87.12 0H76.43v28.54l-9.96-28.54H55.87L44.1 30h10.68l1.88-5.43h11.54L70.08 30h21.67V8.47L101.79 30h9.27L111 0h-5.94zM59.19 19.1l3.69-10.67 3.69 10.67H59.19zM0 0v30h10.42V18.06L21.64 30H32.5V0H22.08v11.94L10.86 0z"/></svg>
+      Netflix
+    </div>
+    <div class="app-logo-pill" onclick="document.getElementById('spotify').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 168 168" fill="#1db954"><path d="M84 0C37.6 0 0 37.6 0 84s37.6 84 84 84 84-37.6 84-84S130.4 0 84 0zm38.6 121.2c-1.5 2.5-4.8 3.3-7.2 1.8-19.8-12.1-44.7-14.8-74-8.1-2.8.6-5.6-1.1-6.3-3.9-.6-2.8 1.1-5.6 3.9-6.3 32.1-7.3 59.6-4.2 81.8 9.4 2.5 1.5 3.3 4.7 1.8 7.1zm10.3-22.9c-1.9 3.1-5.9 4.1-9 2.2-22.7-13.9-57.2-17.9-84-9.8-3.5 1-7.1-1-8.1-4.4-1-3.5 1-7.1 4.4-8.1 30.7-9.3 68.8-4.8 95 11.1 3 1.9 4 5.9 2.1 9zm.9-23.8C107.2 57.4 63.5 56 34 64.7c-4.2 1.3-8.6-1.1-9.9-5.3-1.3-4.2 1.1-8.6 5.3-9.9 33.8-10.2 90-8.2 125.4 13.4 3.8 2.2 5 7 2.8 10.8-2.2 3.7-7 5-10.8 2.8z"/></svg>
+      Spotify
+    </div>
+    <div class="app-logo-pill" onclick="document.getElementById('youtube').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 24 24" fill="#ff0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      YouTube
+    </div>
+    <div class="app-logo-pill" onclick="document.getElementById('capcut').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18">
+  <defs><linearGradient id="cc1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#00c2ff"/><stop offset="100%" style="stop-color:#00e5ff"/></linearGradient></defs>
+  <rect x="2" y="2" width="9.5" height="9.5" rx="2.5" fill="url(#cc1)"/>
+  <rect x="12.5" y="2" width="9.5" height="9.5" rx="2.5" fill="url(#cc1)"/>
+  <rect x="2" y="12.5" width="9.5" height="9.5" rx="2.5" fill="url(#cc1)"/>
+  <rect x="12.5" y="12.5" width="9.5" height="9.5" rx="2.5" fill="url(#cc1)" opacity="0.4"/>
+</svg>
+      CapCut
+    </div>
+    <div class="app-logo-pill" onclick="document.getElementById('canva').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 24 24" fill="#7c3aed"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm4.646 8.32c.716 0 1.298.589 1.298 1.316 0 .72-.582 1.316-1.298 1.316s-1.305-.596-1.305-1.316c0-.727.589-1.316 1.305-1.316zM8.97 16.19c-1.98 0-3.586-1.615-3.586-3.605 0-1.989 1.607-3.604 3.586-3.604.944 0 1.8.37 2.438.972l-1.048 1.055a1.987 1.987 0 00-1.39-.562c-1.1 0-1.993.899-1.993 2.009 0 1.109.893 2.008 1.993 2.008.734 0 1.372-.397 1.717-.985H9.056v-1.408h3.421c.048.239.072.486.072.74 0 2.002-1.606 3.38-3.579 3.38zm6.64-.135h-1.593v-1.354h.009c.302-.905 1.14-1.557 2.135-1.557.246 0 .48.04.7.111v1.543a1.268 1.268 0 00-.577-.138c-.706 0-1.282.533-1.282 1.19v.205z"/></svg>
+      Canva
+    </div>
+      <div class="app-logo-pill" onclick="document.getElementById('bstation').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="bsg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ff6b35"/><stop offset="100%" style="stop-color:#f97316"/></linearGradient></defs>
+        <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#bsg)"/>
+        <polygon points="10,7 17,12 10,17" fill="white"/>
+      </svg>
+      Bstation
+    </div>
+    <div class="app-logo-pill" onclick="document.getElementById('disney').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+        <rect width="24" height="24" rx="5" fill="#1176e6"/>
+        <text x="3" y="17" font-size="11" font-weight="900" fill="white" font-family="Arial">D+</text>
+      </svg>
+      Disney+
+    </div>
+    <div class="app-logo-pill" onclick="document.getElementById('viu').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+        <rect width="24" height="24" rx="5" fill="#ffc600"/>
+        <text x="4" y="17" font-size="11" font-weight="900" fill="#000" font-family="Arial">Viu</text>
+      </svg>
+      Viu
+    </div>
+    <div class="app-logo-pill" onclick="document.getElementById('picsart').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+        <rect width="24" height="24" rx="5" fill="#ff3b82"/>
+        <text x="3" y="17" font-size="9" font-weight="900" fill="white" font-family="Arial">PA</text>
+      </svg>
+      PicsArt
+    </div>
+    <div class="app-logo-pill" onclick="document.getElementById('getcontact').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+        <rect width="24" height="24" rx="5" fill="#00c88c"/>
+        <text x="3" y="17" font-size="9" font-weight="900" fill="white" font-family="Arial">GC</text>
+      </svg>
+      GetContact
+    </div>
+    <div class="app-logo-pill" onclick="document.getElementById('remini').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#a855f7"/><stop offset="100%" style="stop-color:#ec4899"/></linearGradient></defs>
+        <circle cx="12" cy="12" r="10" fill="url(#rg)" opacity="0.15"/>
+        <circle cx="12" cy="10" r="4" fill="url(#rg)"/>
+        <path d="M6 20c0-3.314 2.686-5 6-5s6 1.686 6 5" stroke="url(#rg)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      Remini
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">500+</div>
+    <div class="stat-label">Pelanggan Puas</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">5</div>
+    <div class="stat-label">Aplikasi Premium</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">24/7</div>
+    <div class="stat-label">Support WA</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">⚡ Fast</div>
+    <div class="stat-label">Aktivasi Instan</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-tag">Cara Pesan</div>
+    <h2 class="section-title">Mudah & Cepat</h2>
+    <p class="section-sub">Proses pemesanan simpel, akun langsung aktif</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-title">Pilih Paket</div>
+      <div class="step-desc">Browse daftar harga, klik "Tambah ke Keranjang" untuk paket yang kamu inginkan.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-title">Isi Form Pesanan</div>
+      <div class="step-desc">Masukkan nama dan nomor WhatsApp kamu di form pemesanan, lalu submit.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-title">Konfirmasi WA</div>
+      <div class="step-desc">Kamu akan diarahkan ke WhatsApp kami untuk konfirmasi pesanan & pembayaran.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">04</div>
+      <div class="step-title">Akun Aktif!</div>
+      <div class="step-desc">Setelah pembayaran dikonfirmasi, akun premium langsung aktif dan siap dipakai.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT CATALOG -->
+<section class="section" style="padding-top: 0;">
+  <div class="section-header">
+    <div class="section-tag">Price List</div>
+    <h2 class="section-title">Daftar Harga Premium</h2>
+    <p class="section-sub">Semua harga sudah termasuk biaya aktivasi</p>
+  </div>
+
+  <!-- NETFLIX -->
+  <div class="app-section" id="netflix">
+    <div class="app-header">
+      <div class="app-icon" style="background:rgba(229,9,20,0.15);">
+        <svg viewBox="0 0 111 30" fill="#e50914"><path d="M105.06 0l-8.97 25.17L87.12 0H76.43v28.54l-9.96-28.54H55.87L44.1 30h10.68l1.88-5.43h11.54L70.08 30h21.67V8.47L101.79 30h9.27L111 0h-5.94zM59.19 19.1l3.69-10.67 3.69 10.67H59.19zM0 0v30h10.42V18.06L21.64 30H32.5V0H22.08v11.94L10.86 0z"/></svg>
+      </div>
+      <div class="app-title-group">
+        <h2 style="color:#e50914;">Netflix</h2>
+        <span>Streaming film & series tanpa batas</span>
+      </div>
+    </div>
+    <div class="price-grid">
+      <div class="price-card netflix-card" onclick="addToCart('Netflix','1 Hari 1P1U',10000)">
+        <div class="card-plan">Netflix · 1P1U</div>
+        <div class="card-name">1 Hari</div>
+        <div class="card-price"><sup>IDR</sup>10.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card netflix-card" onclick="addToCart('Netflix','1 Minggu 1P1U',18000)">
+        <div class="card-plan">Netflix · 1P1U</div>
+        <div class="card-name">1 Minggu</div>
+        <div class="card-price"><sup>IDR</sup>18.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card netflix-card" onclick="addToCart('Netflix','1 Bulan 1P1U',40000)">
+        <div class="card-plan">Netflix · 1P1U</div>
+        <div class="card-name">1 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>40.000</div>
+        <div class="badge-popular">🔥 Populer</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card netflix-card" onclick="addToCart('Netflix','1 Hari 1P2U',12000)">
+        <div class="card-plan">Netflix · 1P2U</div>
+        <div class="card-name">1 Hari</div>
+        <div class="card-price"><sup>IDR</sup>12.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card netflix-card" onclick="addToCart('Netflix','1 Minggu 1P2U',15000)">
+        <div class="card-plan">Netflix · 1P2U</div>
+        <div class="card-name">1 Minggu</div>
+        <div class="card-price"><sup>IDR</sup>15.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card netflix-card" onclick="addToCart('Netflix','1 Bulan 1P2U',30000)">
+        <div class="card-plan">Netflix · 1P2U</div>
+        <div class="card-name">1 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>30.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card netflix-card" onclick="addToCart('Netflix','1 Hari Semi Private',11000)">
+        <div class="card-plan">Netflix · Semi Private</div>
+        <div class="card-name">1 Hari</div>
+        <div class="card-price"><sup>IDR</sup>11.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card netflix-card" onclick="addToCart('Netflix','1 Minggu Semi Private',22000)">
+        <div class="card-plan">Netflix · Semi Private</div>
+        <div class="card-name">1 Minggu</div>
+        <div class="card-price"><sup>IDR</sup>22.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card netflix-card" onclick="addToCart('Netflix','1 Bulan Semi Private',45000)">
+        <div class="card-plan">Netflix · Semi Private</div>
+        <div class="card-name">1 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>45.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card netflix-card" onclick="addToCart('Netflix','1 Minggu Private',60000)">
+        <div class="card-plan">Netflix · Private</div>
+        <div class="card-name">1 Minggu</div>
+        <div class="card-price"><sup>IDR</sup>60.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card netflix-card" onclick="addToCart('Netflix','1 Bulan Private',155000)">
+        <div class="card-plan">Netflix · Private</div>
+        <div class="card-name">1 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>155.000</div>
+        <div class="badge-popular">👑 VIP</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPOTIFY -->
+  <div class="app-section" id="spotify">
+    <div class="app-header">
+      <div class="app-icon" style="background:rgba(29,185,84,0.15);">
+        <svg viewBox="0 0 168 168" fill="#1db954" width="28" height="28"><path d="M84 0C37.6 0 0 37.6 0 84s37.6 84 84 84 84-37.6 84-84S130.4 0 84 0zm38.6 121.2c-1.5 2.5-4.8 3.3-7.2 1.8-19.8-12.1-44.7-14.8-74-8.1-2.8.6-5.6-1.1-6.3-3.9-.6-2.8 1.1-5.6 3.9-6.3 32.1-7.3 59.6-4.2 81.8 9.4 2.5 1.5 3.3 4.7 1.8 7.1zm10.3-22.9c-1.9 3.1-5.9 4.1-9 2.2-22.7-13.9-57.2-17.9-84-9.8-3.5 1-7.1-1-8.1-4.4-1-3.5 1-7.1 4.4-8.1 30.7-9.3 68.8-4.8 95 11.1 3 1.9 4 5.9 2.1 9zm.9-23.8C107.2 57.4 63.5 56 34 64.7c-4.2 1.3-8.6-1.1-9.9-5.3-1.3-4.2 1.1-8.6 5.3-9.9 33.8-10.2 90-8.2 125.4 13.4 3.8 2.2 5 7 2.8 10.8-2.2 3.7-7 5-10.8 2.8z"/></svg>
+      </div>
+      <div class="app-title-group">
+        <h2 style="color:#1db954;">Spotify</h2>
+        <span>Musik tanpa iklan, kualitas premium</span>
+      </div>
+    </div>
+    <div class="price-grid">
+      <div class="price-card spotify-card" onclick="addToCart('Spotify','FamPlan 1 Bulan (Acc Seller)',25000)">
+        <div class="card-plan">Spotify · Family Plan</div>
+        <div class="card-name">1 Bulan — Acc Seller</div>
+        <div class="card-price"><sup>IDR</sup>25.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card spotify-card" onclick="addToCart('Spotify','FamPlan 2 Bulan (Acc Seller)',40000)">
+        <div class="card-plan">Spotify · Family Plan</div>
+        <div class="card-name">2 Bulan — Acc Seller</div>
+        <div class="card-price"><sup>IDR</sup>40.000</div>
+        <div class="badge-popular">🔥 Hemat</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card spotify-card" onclick="addToCart('Spotify','IndPlan 1 Bulan Reg US (Acc Seller)',30000)">
+        <div class="card-plan">Spotify · Individual</div>
+        <div class="card-name">1 Bulan Reg US — Acc Seller</div>
+        <div class="card-price"><sup>IDR</sup>30.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- YOUTUBE -->
+  <div class="app-section" id="youtube">
+    <div class="app-header">
+      <div class="app-icon" style="background:rgba(255,0,0,0.12);">
+        <svg viewBox="0 0 24 24" fill="#ff0000" width="28" height="28"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </div>
+      <div class="app-title-group">
+        <h2 style="color:#ff4444;">YouTube Premium</h2>
+        <span>Tanpa iklan, download video, background play</span>
+      </div>
+    </div>
+    <div class="price-grid">
+      <div class="price-card youtube-card" onclick="addToCart('YouTube','FamPlan 1 Bulan',10000)">
+        <div class="card-plan">YouTube · Family Plan</div>
+        <div class="card-name">1 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>10.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card youtube-card" onclick="addToCart('YouTube','FamPlan 2 Bulan',11000)">
+        <div class="card-plan">YouTube · Family Plan</div>
+        <div class="card-name">2 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>11.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card youtube-card" onclick="addToCart('YouTube','IndPlan 1 Bulan',13000)">
+        <div class="card-plan">YouTube · Individual</div>
+        <div class="card-name">1 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>13.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card youtube-card" onclick="addToCart('YouTube','1 Bulan Head',15000)">
+        <div class="card-plan">YouTube · Head</div>
+        <div class="card-name">1 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>15.000</div>
+        <div class="badge-popular">👑 Head</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAPCUT -->
+  <div class="app-section" id="capcut">
+    <div class="app-header">
+      <div class="app-icon" style="background:rgba(0,194,255,0.12);">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+  <defs><linearGradient id="cc2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#00c2ff"/><stop offset="100%" style="stop-color:#00e5ff"/></linearGradient></defs>
+  <rect x="2" y="2" width="9.5" height="9.5" rx="2.5" fill="url(#cc2)"/>
+  <rect x="12.5" y="2" width="9.5" height="9.5" rx="2.5" fill="url(#cc2)"/>
+  <rect x="2" y="12.5" width="9.5" height="9.5" rx="2.5" fill="url(#cc2)"/>
+  <rect x="12.5" y="12.5" width="9.5" height="9.5" rx="2.5" fill="url(#cc2)" opacity="0.4"/>
+</svg>
+      </div>
+      <div class="app-title-group">
+        <h2 style="color:#00c2ff;">CapCut Pro</h2>
+        <span>Edit video profesional tanpa watermark</span>
+      </div>
+    </div>
+    <div class="price-grid">
+      <div class="price-card capcut-card" onclick="addToCart('CapCut','1 Bulan Sharing',25000)">
+        <div class="card-plan">CapCut · Sharing</div>
+        <div class="card-name">1 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>25.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card capcut-card" onclick="addToCart('CapCut','1 Bulan Private',40000)">
+        <div class="card-plan">CapCut · Private</div>
+        <div class="card-name">1 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>40.000</div>
+        <div class="badge-popular">👑 Private</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANVA -->
+  <div class="app-section" id="canva">
+    <div class="app-header">
+      <div class="app-icon" style="background:rgba(124,58,237,0.15);">
+        <svg viewBox="0 0 24 24" fill="#7c3aed" width="28" height="28"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm4.646 8.32c.716 0 1.298.589 1.298 1.316 0 .72-.582 1.316-1.298 1.316s-1.305-.596-1.305-1.316c0-.727.589-1.316 1.305-1.316zM8.97 16.19c-1.98 0-3.586-1.615-3.586-3.605 0-1.989 1.607-3.604 3.586-3.604.944 0 1.8.37 2.438.972l-1.048 1.055a1.987 1.987 0 00-1.39-.562c-1.1 0-1.993.899-1.993 2.009 0 1.109.893 2.008 1.993 2.008.734 0 1.372-.397 1.717-.985H9.056v-1.408h3.421c.048.239.072.486.072.74 0 2.002-1.606 3.38-3.579 3.38zm6.64-.135h-1.593v-1.354h.009c.302-.905 1.14-1.557 2.135-1.557.246 0 .48.04.7.111v1.543a1.268 1.268 0 00-.577-.138c-.706 0-1.282.533-1.282 1.19v.205z"/></svg>
+      </div>
+      <div class="app-title-group">
+        <h2 style="color:#a855f7;">Canva Pro</h2>
+        <span>Desain profesional, template premium, tanpa batas</span>
+      </div>
+    </div>
+    <div style="background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.2);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:0.82rem;color:#c084fc;">
+      💡 <strong>Info:</strong> Tipe Designer gratis! Bilang aja kalo mau.
+    </div>
+    <div class="price-grid">
+      <div class="price-card canva-card" onclick="addToCart('Canva','1 Hari',2000)">
+        <div class="card-plan">Canva Pro</div>
+        <div class="card-name">1 Hari</div>
+        <div class="card-price"><sup>IDR</sup>2.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card canva-card" onclick="addToCart('Canva','1 Minggu',5000)">
+        <div class="card-plan">Canva Pro</div>
+        <div class="card-name">1 Minggu</div>
+        <div class="card-price"><sup>IDR</sup>5.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card canva-card" onclick="addToCart('Canva','1 Bulan',10000)">
+        <div class="card-plan">Canva Pro</div>
+        <div class="card-name">1 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>10.000</div>
+        <div class="badge-popular">🔥 Populer</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card canva-card" onclick="addToCart('Canva','2 Bulan',12500)">
+        <div class="card-plan">Canva Pro</div>
+        <div class="card-name">2 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>12.500</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card canva-card" onclick="addToCart('Canva','3 Bulan',15000)">
+        <div class="card-plan">Canva Pro</div>
+        <div class="card-name">3 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>15.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card canva-card" onclick="addToCart('Canva','6 Bulan',20000)">
+        <div class="card-plan">Canva Pro</div>
+        <div class="card-name">6 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>20.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card canva-card" onclick="addToCart('Canva','1 Bulan Head',15000)">
+        <div class="card-plan">Canva · Head</div>
+        <div class="card-name">1 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>15.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card canva-card" onclick="addToCart('Canva','2 Bulan Head FW',17000)">
+        <div class="card-plan">Canva · Head FW</div>
+        <div class="card-name">2 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>17.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card canva-card" onclick="addToCart('Canva','1 Tahun Designer',13000)">
+        <div class="card-plan">Canva · Designer</div>
+        <div class="card-name">1 Tahun</div>
+        <div class="card-price"><sup>IDR</sup>13.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card canva-card" onclick="addToCart('Canva','Lifetime EDU (No Renewal)',15000)">
+        <div class="card-plan">Canva · EDU</div>
+        <div class="card-name">Lifetime (No Renewal)</div>
+        <div class="card-price"><sup>IDR</sup>15.000</div>
+        <div class="badge-popular">♾ Lifetime</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REMINI -->
+  <div class="app-section" id="remini">
+    <div class="app-header">
+      <div class="app-icon" style="background:rgba(168,85,247,0.15);">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="rg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#a855f7"/><stop offset="100%" style="stop-color:#ec4899"/></linearGradient></defs>
+          <circle cx="12" cy="10" r="4" fill="url(#rg2)"/>
+          <path d="M6 20c0-3.314 2.686-5 6-5s6 1.686 6 5" stroke="url(#rg2)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M19 3l1.5 1.5M5 3L3.5 4.5M12 1v2" stroke="url(#rg2)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="app-title-group">
+        <h2 style="background:linear-gradient(90deg,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Remini Pro</h2>
+        <span>Perjelas & enhance foto dengan AI terbaik</span>
+      </div>
+    </div>
+    <div class="price-grid">
+      <div class="price-card remini-card" onclick="addToCart('Remini','Sharing Web 1 Bulan',12000)">
+        <div class="card-plan">Remini · Sharing Web</div>
+        <div class="card-name">1 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>12.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card remini-card" onclick="addToCart('Remini','Sharing Web 2 Bulan',17000)">
+        <div class="card-plan">Remini · Sharing Web</div>
+        <div class="card-name">2 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>17.000</div>
+        <div class="badge-popular">🔥 Hemat</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card remini-card" onclick="addToCart('Remini','Private Web 1 Bulan',20000)">
+        <div class="card-plan">Remini · Private Web</div>
+        <div class="card-name">1 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>20.000</div>
+        <div class="badge-popular">👑 Private</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- BSTATION -->
+  <div class="app-section" id="bstation">
+    <div class="app-header">
+      <div class="app-icon" style="background:rgba(255,107,53,0.15);">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="bsg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ff6b35"/><stop offset="100%" style="stop-color:#f97316"/></linearGradient></defs>
+          <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#bsg2)"/>
+          <polygon points="10,7 17,12 10,17" fill="white"/>
+        </svg>
+      </div>
+      <div class="app-title-group">
+        <h2 style="background:linear-gradient(90deg,#ff6b35,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Bstation</h2>
+        <span>Streaming anime & konten Asia tanpa iklan</span>
+      </div>
+    </div>
+    <div class="price-grid">
+      <div class="price-card bstation-card" onclick="addToCart('Bstation','Sharing 1 Bulan',15000)">
+        <div class="card-plan">Bstation · Sharing</div>
+        <div class="card-name">1 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>15.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card bstation-card" onclick="addToCart('Bstation','Sharing 3 Bulan',25000)">
+        <div class="card-plan">Bstation · Sharing</div>
+        <div class="card-name">3 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>25.000</div>
+        <div class="badge-popular">🔥 Hemat</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card bstation-card" onclick="addToCart('Bstation','Sharing 1 Tahun',35000)">
+        <div class="card-plan">Bstation · Sharing</div>
+        <div class="card-name">1 Tahun</div>
+        <div class="card-price"><sup>IDR</sup>35.000</div>
+        <div class="badge-popular">👑 Best Deal</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- DISNEY -->
+  <div class="app-section" id="disney">
+    <div class="app-header">
+      <div class="app-icon" style="background:rgba(17,118,230,0.15);">
+        <svg viewBox="0 0 24 24" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+          <rect width="24" height="24" rx="6" fill="#1176e6"/>
+          <text x="2" y="18" font-size="13" font-weight="900" fill="white" font-family="Arial">D+</text>
+        </svg>
+      </div>
+      <div class="app-title-group">
+        <h2 style="background:linear-gradient(90deg,#1176e6,#5ba4f5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Disney+</h2>
+        <span>Film & series Disney, Marvel, Star Wars, Pixar</span>
+      </div>
+    </div>
+    <div class="price-grid">
+      <div class="price-card disney-card" onclick="addToCart('Disney+','Sharing 1 Hari',8000)">
+        <div class="card-plan">Disney+ · Sharing</div>
+        <div class="card-name">1 Hari</div>
+        <div class="card-price"><sup>IDR</sup>8.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card disney-card" onclick="addToCart('Disney+','Sharing 1 Minggu',21000)">
+        <div class="card-plan">Disney+ · Sharing</div>
+        <div class="card-name">1 Minggu</div>
+        <div class="card-price"><sup>IDR</sup>21.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card disney-card" onclick="addToCart('Disney+','Sharing 1 Bulan',35000)">
+        <div class="card-plan">Disney+ · Sharing</div>
+        <div class="card-name">1 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>35.000</div>
+        <div class="badge-popular">🔥 Populer</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIU -->
+  <div class="app-section" id="viu">
+    <div class="app-header">
+      <div class="app-icon" style="background:rgba(255,198,0,0.15);">
+        <svg viewBox="0 0 24 24" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+          <rect width="24" height="24" rx="6" fill="#ffc600"/>
+          <text x="3" y="18" font-size="13" font-weight="900" fill="#000" font-family="Arial">Viu</text>
+        </svg>
+      </div>
+      <div class="app-title-group">
+        <h2 style="background:linear-gradient(90deg,#ffc600,#ff9500);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Viu</h2>
+        <span>Drama Korea, Asia & konten premium anti limit</span>
+      </div>
+    </div>
+    <div class="price-grid">
+      <div class="price-card viu-card" onclick="addToCart('Viu','Private Anti Limit 1 Bulan',7000)">
+        <div class="card-plan">Viu · Private Anti Limit</div>
+        <div class="card-name">1 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>7.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card viu-card" onclick="addToCart('Viu','Private Anti Limit 3 Bulan',10000)">
+        <div class="card-plan">Viu · Private Anti Limit</div>
+        <div class="card-name">3 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>10.000</div>
+        <div class="badge-popular">🔥 Hemat</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card viu-card" onclick="addToCart('Viu','Private Anti Limit 6 Bulan',15000)">
+        <div class="card-plan">Viu · Private Anti Limit</div>
+        <div class="card-name">6 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>15.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card viu-card" onclick="addToCart('Viu','Private Anti Limit 1 Tahun',18000)">
+        <div class="card-plan">Viu · Private Anti Limit</div>
+        <div class="card-name">1 Tahun</div>
+        <div class="card-price"><sup>IDR</sup>18.000</div>
+        <div class="badge-popular">👑 Best Deal</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PICSART -->
+  <div class="app-section" id="picsart">
+    <div class="app-header">
+      <div class="app-icon" style="background:rgba(255,59,130,0.15);">
+        <svg viewBox="0 0 24 24" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+          <rect width="24" height="24" rx="6" fill="#ff3b82"/>
+          <text x="2" y="17" font-size="10" font-weight="900" fill="white" font-family="Arial">PA</text>
+        </svg>
+      </div>
+      <div class="app-title-group">
+        <h2 style="background:linear-gradient(90deg,#ff3b82,#ff6b35);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">PicsArt</h2>
+        <span>Edit foto & video dengan tools AI premium</span>
+      </div>
+    </div>
+    <div class="price-grid">
+      <div class="price-card picsart-card" onclick="addToCart('PicsArt','Sharing 1 Bulan',8000)">
+        <div class="card-plan">PicsArt · Sharing</div>
+        <div class="card-name">1 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>8.000</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+      <div class="price-card picsart-card" onclick="addToCart('PicsArt','Private 1 Bulan',12000)">
+        <div class="card-plan">PicsArt · Private</div>
+        <div class="card-name">1 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>12.000</div>
+        <div class="badge-popular">👑 Private</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GETCONTACT -->
+  <div class="app-section" id="getcontact">
+    <div class="app-header">
+      <div class="app-icon" style="background:rgba(0,200,140,0.15);">
+        <svg viewBox="0 0 24 24" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+          <rect width="24" height="24" rx="6" fill="#00c88c"/>
+          <text x="2" y="17" font-size="9" font-weight="900" fill="white" font-family="Arial">GC</text>
+        </svg>
+      </div>
+      <div class="app-title-group">
+        <h2 style="background:linear-gradient(90deg,#00c88c,#00b4d8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">GetContact</h2>
+        <span>Cek siapa yang menyimpan nomormu, blokir spam</span>
+      </div>
+    </div>
+    <div class="price-grid">
+      <div class="price-card getcontact-card" onclick="addToCart('GetContact','Private Acc B 1 Bulan',15000)">
+        <div class="card-plan">GetContact · Private Acc B</div>
+        <div class="card-name">1 Bulan</div>
+        <div class="card-price"><sup>IDR</sup>15.000</div>
+        <div class="badge-popular">👑 Private</div>
+        <button class="card-add-btn">+ Keranjang</button>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- WHY US -->
+<section class="section" style="background:var(--surface);padding-top:80px;padding-bottom:80px;max-width:100%;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-header">
+      <div class="section-tag">Keunggulan Kami</div>
+      <h2 class="section-title">Kenapa MazStore.ID?</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Aktivasi Instan</div>
+        <div class="feature-desc">Akun langsung aktif setelah pembayaran dikonfirmasi, tanpa waktu tunggu lama.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <div class="feature-title">Harga Terjangkau</div>
+        <div class="feature-desc">Nikmati semua fitur premium dengan harga yang ramah di kantong.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <div class="feature-title">Terpercaya & Aman</div>
+        <div class="feature-desc">Ratusan pelanggan sudah mempercayai MazStore.ID untuk kebutuhan premium mereka.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <div class="feature-title">Support 24/7</div>
+        <div class="feature-desc">Tim kami siap membantu via WhatsApp kapan saja kamu butuh bantuan.</div>
+      </div>
+      <div class="feature-card" style="border-color:rgba(0,194,255,0.25);background:linear-gradient(145deg,var(--surface),rgba(0,194,255,0.04));">
+        <div class="feature-icon" style="background:rgba(0,194,255,0.15);">💸</div>
+        <div class="feature-title" style="background:linear-gradient(90deg,#00c2ff,#1db954);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Refund / Uang Kembali</div>
+        <div class="feature-desc">Akun bermasalah sebelum masa aktif habis? Kami <strong style="color:var(--text);">kembalikan uang kamu</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FAQ -->
+<section style="background:var(--surface);padding:80px 40px;" id="faq">
+  <div style="max-width:760px;margin:0 auto;">
+    <div class="section-header">
+      <div class="section-tag">FAQ</div>
+      <h2 class="section-title">Pertanyaan Umum 🙋</h2>
+      <p class="section-sub">Semua yang perlu kamu tahu sebelum order</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Berapa lama proses aktivasi akun setelah bayar?</span><span class="faq-icon">＋</span></div>
+        <div class="faq-a">Proses aktivasi sangat cepat! Biasanya akun aktif dalam <strong>5–15 menit</strong> setelah pembayaran dikonfirmasi. Admin kami siap membantu 24/7 via WhatsApp.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Metode pembayaran apa saja yang diterima?</span><span class="faq-icon">＋</span></div>
+        <div class="faq-a">Kami menerima berbagai metode pembayaran termasuk <strong>Transfer Bank (BCA, BRI, BNI, Mandiri), GoPay, OVO, Dana, QRIS</strong>, dan dompet digital lainnya. Konfirmasi metode pembayaran saat chat dengan admin.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Apakah akun aman dan tidak akan dibanned?</span><span class="faq-icon">＋</span></div>
+        <div class="faq-a">Akun yang kami sediakan <strong>aman dan terjamin</strong>. Kami menggunakan metode yang telah teruji dan dipercaya ratusan pelanggan. Jika ada masalah pada akun, kami siap memberikan solusi atau penggantian.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Apa perbedaan 1P1U, 1P2U, Semi Private, dan Private?</span><span class="faq-icon">＋</span></div>
+        <div class="faq-a"><strong>1P1U</strong> = 1 Profil 1 User (profil eksklusif, akun sharing). <strong>1P2U</strong> = 1 Profil berbagi 2 User. <strong>Semi Private</strong> = Akun lebih eksklusif, pengguna sedikit. <strong>Private</strong> = Akun milik kamu sendiri, tidak ada yang lain!</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Bagaimana jika akun bermasalah sebelum masa aktif habis?</span><span class="faq-icon">＋</span></div>
+        <div class="faq-a">Jangan khawatir! Jika akun bermasalah sebelum masa aktif habis, kami akan <strong>mengganti akun</strong> atau memberikan <strong>perpanjangan gratis</strong> sesuai sisa waktu. Hubungi admin WA kami segera.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Apakah bisa order lebih dari satu aplikasi sekaligus?</span><span class="faq-icon">＋</span></div>
+        <div class="faq-a">Tentu saja! Kamu bisa <strong>tambahkan beberapa produk sekaligus</strong> ke keranjang belanja, lalu kirim satu pesanan via WhatsApp. Admin kami akan memproses semua pesanan dalam satu transaksi.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Canva Designer itu gratis, gimana caranya?</span><span class="faq-icon">＋</span></div>
+        <div class="faq-a">Benar! Tipe <strong>Canva Designer gratis</strong> untuk kamu. Cukup chat admin WA kami dan beritahu bahwa kamu ingin tipe Designer, admin akan langsung memprosesnya tanpa biaya tambahan.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Apakah ada garansi jika tidak puas?</span><span class="faq-icon">＋</span></div>
+        <div class="faq-a">Kami memberikan <strong>garansi penggantian akun</strong> jika akun bermasalah. Kepuasan pelanggan adalah prioritas utama kami. Hubungi admin WA kami kapan saja!</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:36px;">
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:14px;">Masih ada pertanyaan lain?</p>
+      <a href="https://wa.me/6281574765283?text=Halo%20MazStore.ID!%20Saya%20punya%20pertanyaan%20sebelum%20order." target="_blank" class="btn-primary" style="display:inline-flex;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Tanya Admin WA
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section class="order-form-section" id="order">
+  <div class="order-form-inner">
+    <div class="section-header">
+      <div class="section-tag">Pesan Sekarang</div>
+      <h2 class="section-title">Form Pemesanan</h2>
+      <p class="section-sub">Isi data kamu, lalu kami akan konfirmasi via WhatsApp</p>
+    </div>
+
+    <div id="order-summary" style="background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:20px;display:none;">
+      <div style="font-size:0.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;">Ringkasan Pesanan</div>
+      <div id="order-summary-items" style="font-size:0.85rem;"></div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Nama Lengkap *</label>
+      <input type="text" class="form-input" id="cust-name" placeholder="Masukkan nama kamu...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nomor WhatsApp *</label>
+      <input type="text" class="form-input" id="cust-wa" placeholder="0812xxxxxxxx">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Catatan (Opsional)</label>
+      <textarea class="form-textarea" id="cust-note" placeholder="Contoh: minta aktivasi hari ini, dll."></textarea>
+    </div>
+
+    <button class="btn-primary" style="width:100%;justify-content:center;border-radius:12px;font-size:0.95rem;" onclick="submitOrder()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Kirim Pesanan via WhatsApp
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo" style="font-size:1.3rem;">MazStore<span style="-webkit-text-fill-color:#fff">.ID</span></div>
+        <p>Toko aplikasi premium terpercaya dengan harga terjangkau. Netflix, Spotify, YouTube, CapCut & Canva tersedia untuk kamu.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Produk</h4>
+        <ul>
+          <li><a href="#netflix">Netflix Premium</a></li>
+          <li><a href="#spotify">Spotify Premium</a></li>
+          <li><a href="#youtube">YouTube Premium</a></li>
+          <li><a href="#capcut">CapCut Pro</a></li>
+          <li><a href="#canva">Canva Pro</a></li>
+          <li><a href="#remini">Remini Pro</a></li>
+          <li><a href="#bstation">Bstation</a></li>
+          <li><a href="#disney">Disney+</a></li>
+          <li><a href="#viu">Viu</a></li>
+          <li><a href="#picsart">PicsArt</a></li>
+          <li><a href="#getcontact">GetContact</a></li>
+    <li><a href="#disney">Disney+</a></li>
+    <li><a href="#viu">Viu</a></li>
+    <li><a href="#picsart">PicsArt</a></li>
+    <li><a href="#getcontact">GetContact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li><a href="https://wa.me/6281574765283" target="_blank">WhatsApp</a></li>
+          <li><a href="https://instagram.com/mazstoree.id" target="_blank">Instagram</a></li>
+          <li><a href="#order">Form Pesanan</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 MazStore.ID — All rights reserved</span>
+      <a href="https://instagram.com/mazstoree.id" target="_blank" class="footer-ig">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        @mazstoree.id
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/6281574765283?text=Halo%20MazStore.ID!%20Saya%20ingin%20konsultasi%20mengenai%20pembelian%20aplikasi%20premium." target="_blank" class="wa-float">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  Konsultasi WA
+</a>
+
+<!-- CART BUTTON -->
+<div class="cart-container">
+  <button class="cart-btn" onclick="toggleCart()" title="Keranjang Belanja">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 01-8 0"></path></svg>
+    <span class="cart-count" id="cart-count">0</span>
+  </button>
+</div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+
+<!-- CART PANEL -->
+<div class="cart-panel" id="cart-panel">
+  <div class="cart-header">
+    <h3>🛒 Keranjang Belanja</h3>
+    <button class="cart-close" onclick="toggleCart()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 01-8 0"></path></svg>
+      <p>Keranjang kamu kosong</p>
+      <p style="font-size:0.75rem;">Tambahkan produk dari daftar harga</p>
+    </div>
+  </div>
+
+  <div class="cart-footer" id="cart-footer" style="display:none;">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-value" id="cart-total">IDR 0</span>
+    </div>
+    <button class="cart-order-btn" onclick="goToOrder()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Pesan via WhatsApp
+    </button>
+    <button class="cart-clear-btn" onclick="clearCart()">Kosongkan Keranjang</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toast-icon">✅</span>
+  <span id="toast-msg">Ditambahkan ke keranjang!</span>
+</div>
+
+<script>
+  // ─── CART STATE ───
+  let cart = [];
+  const appColors = {
+    'Netflix': '#e50914',
+    'Spotify': '#1db954',
+    'YouTube': '#ff4444',
+    'CapCut': '#00c2ff',
+    'Canva': '#a855f7',
+    'Remini': '#ec4899',
+    'Bstation': '#ff6b35',
+    'Disney+': '#1176e6',
+    'Viu': '#ffc600',
+    'PicsArt': '#ff3b82',
+    'GetContact': '#00c88c'
+  };
+  const appEmojis = {
+    'Netflix': '🎬',
+    'Spotify': '🎵',
+    'YouTube': '▶️',
+    'CapCut': '✂️',
+    'Canva': '🎨',
+    'Remini': '✨',
+    'Bstation': '📺',
+    'Disney+': '🏰',
+    'Viu': '🎬',
+    'PicsArt': '🎨',
+    'GetContact': '📱'
+  };
+
+  function fmt(n) {
+    return 'IDR ' + n.toLocaleString('id-ID');
+  }
+
+  function addToCart(app, plan, price) {
+    const existing = cart.find(i => i.app === app && i.plan === plan);
+    if (existing) {
+      showToast('⚠️', `${app} - ${plan} sudah ada di keranjang`);
+      return;
+    }
+    cart.push({ id: Date.now(), app, plan, price });
+    renderCart();
+    updateOrderSummary();
+    showToast('✅', `${app} - ${plan} ditambahkan!`);
+  }
+
+  function removeFromCart(id) {
+    cart = cart.filter(i => i.id !== id);
+    renderCart();
+    updateOrderSummary();
+  }
+
+  function clearCart() {
+    cart = [];
+    renderCart();
+    updateOrderSummary();
+  }
+
+  function renderCart() {
+    const container = document.getElementById('cart-items');
+    const footer = document.getElementById('cart-footer');
+    const countEl = document.getElementById('cart-count');
+    const totalEl = document.getElementById('cart-total');
+
+    countEl.textContent = cart.length;
+    countEl.style.display = cart.length > 0 ? 'flex' : 'none';
+
+    if (cart.length === 0) {
+      container.innerHTML = `
+        <div class="cart-empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 01-8 0"></path></svg>
+          <p>Keranjang kamu kosong</p>
+          <p style="font-size:0.75rem;">Tambahkan produk dari daftar harga</p>
+        </div>`;
+      footer.style.display = 'none';
+      return;
+    }
+
+    const total = cart.reduce((s, i) => s + i.price, 0);
+    totalEl.textContent = fmt(total);
+    footer.style.display = 'block';
+
+    container.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-icon" style="background:${appColors[item.app]}22;">
+          <span style="font-size:1.1rem;">${appEmojis[item.app]}</span>
+        </div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.app}</div>
+          <div class="cart-item-plan">${item.plan}</div>
+        </div>
+        <div class="cart-item-price">${fmt(item.price)}</div>
+        <button class="cart-item-remove" onclick="removeFromCart(${item.id})" title="Hapus">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    `).join('');
+  }
+
+  function updateOrderSummary() {
+    const summaryEl = document.getElementById('order-summary');
+    const itemsEl = document.getElementById('order-summary-items');
+    if (cart.length === 0) {
+      summaryEl.style.display = 'none';
+      return;
+    }
+    const total = cart.reduce((s, i) => s + i.price, 0);
+    summaryEl.style.display = 'block';
+    itemsEl.innerHTML = cart.map(i =>
+      `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);">
+        <span>${appEmojis[i.app]} ${i.app} — ${i.plan}</span>
+        <span style="font-weight:700;">${fmt(i.price)}</span>
+      </div>`
+    ).join('') + `<div style="display:flex;justify-content:space-between;padding:10px 0 0;font-weight:800;">
+      <span>Total</span><span style="color:var(--accent)">${fmt(total)}</span>
+    </div>`;
+  }
+
+  function toggleCart() {
+    const panel = document.getElementById('cart-panel');
+    const overlay = document.getElementById('cart-overlay');
+    panel.classList.toggle('open');
+    overlay.classList.toggle('open');
+  }
+
+  function goToOrder() {
+    toggleCart();
+    setTimeout(() => {
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    }, 300);
+  }
+
+  function submitOrder() {
+    const name = document.getElementById('cust-name').value.trim();
+    const wa = document.getElementById('cust-wa').value.trim();
+    const note = document.getElementById('cust-note').value.trim();
+
+    if (!name) { showToast('⚠️', 'Masukkan nama kamu dulu!'); return; }
+    if (!wa) { showToast('⚠️', 'Masukkan nomor WhatsApp kamu!'); return; }
+    if (cart.length === 0) { showToast('⚠️', 'Keranjang masih kosong! Pilih produk dulu.'); return; }
+
+    const total = cart.reduce((s, i) => s + i.price, 0);
+    const itemList = cart.map(i => `• ${appEmojis[i.app]} ${i.app} - ${i.plan} (${fmt(i.price)})`).join('\n');
+
+    const msg = `Halo MazStore.ID! 👋
+
+Saya ingin memesan aplikasi premium berikut:
+
+📋 *PESANAN:*
+${itemList}
+
+💰 *Total: ${fmt(total)}*
+
+👤 *Nama:* ${name}
+📱 *WA:* ${wa}${note ? `\n📝 *Catatan:* ${note}` : ''}
+
+Mohon konfirmasinya ya! Terima kasih 🙏`;
+
+    const url = `https://wa.me/6281574765283?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  }
+
+  function showToast(icon, msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-icon').textContent = icon;
+    document.getElementById('toast-msg').textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+
+
+  function toggleFaq(el) {
+    const isOpen = el.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(item => item.classList.remove('open'));
+    if (!isOpen) el.classList.add('open');
+  }
+
+  // Init
+  renderCart();
+</script>
+</body>
+</html>
